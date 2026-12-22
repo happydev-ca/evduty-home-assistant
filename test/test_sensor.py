@@ -2,9 +2,17 @@ from datetime import datetime, timedelta
 from unittest import IsolatedAsyncioTestCase
 from unittest.mock import Mock
 
-from evdutyapi import Terminal, ChargingStatus, ChargingSession, NetworkInfo
-from homeassistant.components.sensor import SensorStateClass, SensorDeviceClass
-from homeassistant.const import UnitOfPower, UnitOfElectricCurrent, UnitOfElectricPotential, UnitOfEnergy, UnitOfTime, EntityCategory, SIGNAL_STRENGTH_DECIBELS_MILLIWATT
+from evdutyapi import ChargingSession, ChargingStatus, NetworkInfo, Terminal
+from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
+from homeassistant.const import (
+    SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
+    EntityCategory,
+    UnitOfElectricCurrent,
+    UnitOfElectricPotential,
+    UnitOfEnergy,
+    UnitOfPower,
+    UnitOfTime,
+)
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
@@ -12,8 +20,20 @@ from homeassistant.util import slugify
 
 from custom_components.evduty import DOMAIN
 from custom_components.evduty.const import MANUFACTURER
-from custom_components.evduty.sensor import async_setup_entry, PowerSensor, AmpSensor, VoltSensor, EnergyConsumedSensor, ChargingStateSensor, ChargingSessionStartDateSensor, \
-    ChargingSessionDurationSensor, ChargingSessionEstimatedCostSensor, WifiSsidSensor, WifiRssiSensor, WifiIpSensor
+from custom_components.evduty.sensor import (
+    AmpSensor,
+    ChargingSessionDurationSensor,
+    ChargingSessionEstimatedCostSensor,
+    ChargingSessionStartDateSensor,
+    ChargingStateSensor,
+    EnergyConsumedSensor,
+    PowerSensor,
+    VoltSensor,
+    WifiIpSensor,
+    WifiRssiSensor,
+    WifiSsidSensor,
+    async_setup_entry,
+)
 
 
 class TestSensorCreation(IsolatedAsyncioTestCase):

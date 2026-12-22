@@ -2,7 +2,12 @@ import asyncio
 from datetime import timedelta
 from http import HTTPStatus
 
-from evdutyapi import EVDutyApi, Terminal, EVDutyApiInvalidCredentialsError, EVDutyApiError
+from evdutyapi import (
+    EVDutyApi,
+    EVDutyApiError,
+    EVDutyApiInvalidCredentialsError,
+    Terminal,
+)
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed

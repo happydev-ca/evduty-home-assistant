@@ -1,16 +1,21 @@
 import unittest
 from http import HTTPStatus
 from unittest import IsolatedAsyncioTestCase
-from unittest.mock import AsyncMock, patch, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 from aiohttp import ClientSession
 from evdutyapi import EVDutyApiInvalidCredentialsError
 from homeassistant import config_entries
 from homeassistant.config_entries import ConfigEntries
-from homeassistant.const import CONF_USERNAME, CONF_PASSWORD
+from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
-from homeassistant.loader import DATA_PRELOAD_PLATFORMS, DATA_MISSING_PLATFORMS, DATA_INTEGRATIONS, DATA_COMPONENTS
+from homeassistant.loader import (
+    DATA_COMPONENTS,
+    DATA_INTEGRATIONS,
+    DATA_MISSING_PLATFORMS,
+    DATA_PRELOAD_PLATFORMS,
+)
 
 from custom_components.evduty import DOMAIN
 

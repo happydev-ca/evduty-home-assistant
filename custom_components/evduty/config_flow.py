@@ -6,12 +6,12 @@ from __future__ import annotations
 from typing import Any
 
 import voluptuous as vol
-from evdutyapi import EVDutyApi, EVDutyApiInvalidCredentialsError, EVDutyApiError
+from evdutyapi import EVDutyApi, EVDutyApiError, EVDutyApiInvalidCredentialsError
 from homeassistant import config_entries
 from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
 
-from .const import DOMAIN, LOGGER
+from .const import DOMAIN
 
 STEP_USER_DATA_SCHEMA = vol.Schema(
     {
@@ -51,9 +51,6 @@ class EVDutyConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors['base'] = 'invalid_auth'
         except EVDutyApiError:
             errors['base'] = 'cannot_connect'
-        except Exception:
-            LOGGER.exception('Unexpected exception')
-            errors['base'] = 'unknown'
 
         return self.async_show_form(step_id='user', data_schema=STEP_USER_DATA_SCHEMA, errors=errors)
 

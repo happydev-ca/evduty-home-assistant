@@ -1,8 +1,14 @@
 from datetime import datetime, timedelta
 from unittest import IsolatedAsyncioTestCase
-from unittest.mock import Mock, AsyncMock
+from unittest.mock import AsyncMock, Mock
 
-from evdutyapi import ChargingProfile, Terminal, ChargingStatus, ChargingSession, NetworkInfo
+from evdutyapi import (
+    ChargingProfile,
+    ChargingSession,
+    ChargingStatus,
+    NetworkInfo,
+    Terminal,
+)
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.const import UnitOfElectricCurrent
 from homeassistant.core import HomeAssistant

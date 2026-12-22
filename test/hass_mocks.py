@@ -1,8 +1,8 @@
 from unittest.mock import AsyncMock
 
 from homeassistant import config_entries
-from homeassistant.config_entries import ConfigEntry, ConfigEntries
-from homeassistant.const import CONF_USERNAME, CONF_PASSWORD
+from homeassistant.config_entries import ConfigEntries, ConfigEntry
+from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant
 
 

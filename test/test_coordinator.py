@@ -1,12 +1,18 @@
 from datetime import timedelta
 from http import HTTPStatus
 from unittest import IsolatedAsyncioTestCase
-from unittest.mock import Mock, AsyncMock
+from unittest.mock import AsyncMock, Mock
 
-from evdutyapi import EVDutyApi, Station, Terminal, EVDutyApiInvalidCredentialsError, EVDutyApiError
+from evdutyapi import (
+    EVDutyApi,
+    EVDutyApiError,
+    EVDutyApiInvalidCredentialsError,
+    Station,
+    Terminal,
+)
 from homeassistant.exceptions import ConfigEntryAuthFailed
 
-from custom_components.evduty import EVDutyCoordinator, DOMAIN
+from custom_components.evduty import DOMAIN, EVDutyCoordinator
 from test import hass_mocks
 
 

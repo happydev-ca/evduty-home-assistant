@@ -3,17 +3,29 @@ EVduty charging stations terminal device and sensors
 """
 from datetime import datetime
 
-from evdutyapi import Terminal, ChargingStatus
-from homeassistant.const import UnitOfPower, UnitOfElectricCurrent, UnitOfElectricPotential, UnitOfEnergy, UnitOfTime, EntityCategory, SIGNAL_STRENGTH_DECIBELS_MILLIWATT
+from evdutyapi import ChargingStatus, Terminal
+from homeassistant.components.sensor import (
+    SensorDeviceClass,
+    SensorEntity,
+    SensorStateClass,
+)
+from homeassistant.const import (
+    SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
+    EntityCategory,
+    UnitOfElectricCurrent,
+    UnitOfElectricPotential,
+    UnitOfEnergy,
+    UnitOfPower,
+    UnitOfTime,
+)
 from homeassistant.core import callback
 from homeassistant.helpers.device_registry import CONNECTION_NETWORK_MAC
 from homeassistant.helpers.entity import DeviceInfo
-from homeassistant.components.sensor import SensorEntity, SensorDeviceClass, SensorStateClass
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import slugify
 
 from . import EVDutyCoordinator
-from .const import DOMAIN, MANUFACTURER, LOGGER
+from .const import DOMAIN, LOGGER, MANUFACTURER
 
 
 async def async_setup_entry(hass, entry, async_add_devices) -> None:
@@ -113,10 +125,10 @@ class EnergyConsumedSensor(EVDutyTerminalDevice, SensorEntity):
 
 class ChargingStateSensor(EVDutyTerminalDevice, SensorEntity):
     _attr_device_class = SensorDeviceClass.ENUM
-    _attr_options = ['Available', 'Charging', 'Offline']
 
     def __init__(self, coordinator: EVDutyCoordinator, terminal: Terminal) -> None:
         super().__init__(coordinator, terminal, 'State')
+        self._attr_options = ["Available", "Charging", "Offline"]
 
     @property
     def native_value(self):

@@ -1,9 +1,14 @@
 from unittest import IsolatedAsyncioTestCase
-from unittest.mock import patch, AsyncMock, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 from aiohttp import ClientSession
 
-from custom_components.evduty import async_setup_entry, PLATFORMS, DOMAIN, EVDutyCoordinator
+from custom_components.evduty import (
+    DOMAIN,
+    PLATFORMS,
+    EVDutyCoordinator,
+    async_setup_entry,
+)
 from test import hass_mocks
 
 
