@@ -7,10 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.13.2'
           cache: 'pip'
@@ -33,7 +33,7 @@ jobs:
       contents: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Zip the integration directory
         shell: "bash"
@@ -42,7 +42,7 @@ jobs:
           zip evduty.zip -r ./
 
       - name: Upload the zip file to the release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         with:
           files: ${{ github.workspace }}/custom_components/evduty/evduty.zip
           generate_release_notes: true
