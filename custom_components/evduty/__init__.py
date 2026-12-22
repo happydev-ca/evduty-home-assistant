@@ -15,7 +15,7 @@ from .coordinator import EVDutyCoordinator
 PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.NUMBER]
 
 
-async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> bool:
+async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> None:
     evduty_api = EVDutyApi(config_entry.data[CONF_USERNAME], config_entry.data[CONF_PASSWORD], async_get_clientsession(hass))
     evduty_coordinator = EVDutyCoordinator(hass, config_entry, evduty_api)
 
@@ -24,8 +24,6 @@ async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> b
 
     await evduty_coordinator.async_config_entry_first_refresh()
     await hass.config_entries.async_forward_entry_setups(config_entry, PLATFORMS)
-
-    return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:

@@ -29,7 +29,7 @@ class ConfigFlowTest(IsolatedAsyncioTestCase):
                                                evduty_api_constructor):
         evduty_api = self.evduty_api_mock(evduty_api_constructor)
         async_create_clientsession = self.async_create_client_session_mock(async_create_clientsession_constructor)
-        async_setup_entry.return_value = True
+        async_setup_entry.return_value = None
         hass = self.hass_setup()
 
         result = await hass.config_entries.flow.async_init(DOMAIN, context={'source': config_entries.SOURCE_USER})
@@ -90,7 +90,7 @@ class ConfigFlowTest(IsolatedAsyncioTestCase):
                                                   evduty_api_constructor):
         evduty_api = self.evduty_api_mock(evduty_api_constructor)
         async_create_clientsession = self.async_create_client_session_mock(async_create_clientsession_constructor)
-        async_setup_entry.return_value = True
+        async_setup_entry.return_value = None
         hass = self.hass_setup()
 
         result = await hass.config_entries.flow.async_init(DOMAIN, context={'source': config_entries.SOURCE_REAUTH,

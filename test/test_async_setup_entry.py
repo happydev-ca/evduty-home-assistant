@@ -55,14 +55,14 @@ class AsyncSetupEntryTest(IsolatedAsyncioTestCase):
 
     @patch('custom_components.evduty.EVDutyApi')
     @patch('custom_components.evduty.async_get_clientsession')
-    async def test_returns_true(self, async_get_clientsession_constructor, evduty_api_constructor):
+    async def test_returns_none(self, async_get_clientsession_constructor, evduty_api_constructor):
         self.evduty_api_mock(evduty_api_constructor)
         self.async_get_client_session_mock(async_get_clientsession_constructor)
         hass = hass_mocks.hass_mock()
         entry = hass_mocks.config_entry_mock()
 
         result = await async_setup_entry(hass=hass, config_entry=entry)
-        self.assertTrue(result)
+        self.assertIsNone(result)
 
     @staticmethod
     def async_get_client_session_mock(async_get_clientsession_constructor):
